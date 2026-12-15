@@ -1,5 +1,7 @@
 export default function Footer(){
     return(
-        <p>Powered by Codyza</p>
+        <div className="flex shrink-0 items-center justify-center">
+            <p className="">Powered by Codyza</p>
+        </div>
     );
 }

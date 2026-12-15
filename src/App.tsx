@@ -1,10 +1,12 @@
 import Footer from "./components/Footer";
+import Game from "./components/Game";
+import Header from "./components/Header";
 
 export default function App(){
     return(
-        <div className="bg-red-400">
-            <p className="bg-amber-300">Memory Grid</p>
-
+        <div className="flex flex-col w-dvw h-dvh">
+            <Header></Header>
+            <Game></Game>
             <Footer></Footer>
         </div>
     );
