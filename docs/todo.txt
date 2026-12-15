@@ -1,0 +1,13 @@
++Make base UI
+
++Add base gameplay
+
++Add extra needed features
+
++Polish
+
++Go through checklist
+
++Final review
+
++Submit
