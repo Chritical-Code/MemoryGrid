@@ -1,35 +1,38 @@
-# React + TypeScript + Vite
+# MemoryGrid
+Visual Memory Challenge
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Stack
+JavaScript, React, Game, Psychology
 
-Currently, two official plugins are available:
+## Objective
+Build MemoryGrid — a visual short-term memory challenge.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## How it works
+1. Show a grid of squares.
+2. Random squares light up for a short period.
+3. Hide them.
+4. User must click the squares they remember.
+5. Correct answer advances to the next level.
+6. Each level becomes progressively harder.
 
-## React Compiler
+## Requirements
+* Generate every round dynamically.
+* Start with an easy level.
+* Increase difficulty gradually.
+* Track current level.
+* Track correct and incorrect selections.
+* Measure completion time.
+* Show final performance after failure.
+* Allow instant restart.
+* Save the user's personal best locally.
+* Work properly on phones and computers.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Important
+* The sequence must actually be randomly generated.
+* Do not use predetermined rounds.
+* Do not generate fake scores.
+* Do not claim a score is a medical measurement or IQ score.
+* If rankings are added, they must use scores submitted by real users. Never create fake leaderboard users.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Footer requirement
+* Every page must visibly display: Powered by Codyza
