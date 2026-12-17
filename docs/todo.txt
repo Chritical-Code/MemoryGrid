@@ -1,8 +1,16 @@
-+Make base UI
-
 +Add base gameplay
+-randomize buttons
+-add win - ticks counter and offers next button
+-add lose - resets counter and offers restart button
+-add countdown
+
+
+
+
+
 
 +Add extra needed features
+-increase difficulty
 
 +Polish
 
