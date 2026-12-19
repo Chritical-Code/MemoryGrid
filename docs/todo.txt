@@ -5,7 +5,8 @@
 -add countdown
 
 
-
++issues:
+-currently using random chance to determine number of good squares. but numbers should be consistent
 
 
 
