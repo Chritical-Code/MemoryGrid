@@ -2,4 +2,5 @@
 export type SquareType = {
     good: boolean,
     revealed: boolean,
+    enabled: boolean,
 }

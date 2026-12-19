@@ -9,18 +9,41 @@ export default function Game(){
 
     // fill with random squares
 
-    const squares = squareValues.map((squareValue) => {
+    const squares = squareValues.map((squareValue, index) => {
         return(
-            <Square square={squareValue} winCheck={winCheck} loseGame={loseGame}></Square>
+            <Square key={index} square={squareValue} index={index} winCheck={winCheck} loseGame={loseGame} editEnabled={editEnabled}></Square>
         );
     });
 
+    // disable a square
+    function editEnabled(index: number, value: boolean){
+        let newSquareValues = [...squareValues]
+        newSquareValues[index].enabled = value;
+        setSquareValues(newSquareValues);
+    }
+
     function winCheck(){
+        let win = true;
+
         // check if all greens are revealed
+        squareValues.forEach((squareValue) => {
+            if (squareValue.good && !squareValue.revealed){win = false}
+        });
+
+        if (win){
+            disableButtons(squareValues, setSquareValues);
+
+            // show next level button and win text
+            console.log("ROUND WON");
+        }
     }
 
     function loseGame(){
-        //
+        // disable buttons
+        disableButtons(squareValues, setSquareValues);
+        
+        // show restart button and lose text
+        console.log("game lose :(");
     }
 
     return(
@@ -45,10 +68,20 @@ function randomSquares(): SquareType[]{
         const rando = Math.floor(Math.random() * 10);
         if (rando <= 3) {tempGood = true;}
 
-        let tempSquare: SquareType = {good: tempGood, revealed: false}
+        let tempSquare: SquareType = {good: tempGood, revealed: false, enabled: false}
         squares.push(tempSquare);
         x++;
     }
     
     return squares;
+}
+
+function disableButtons(squareValues: SquareType[], setSquareValues: Function){
+    let newSquareValues = [...squareValues]
+
+    newSquareValues.forEach((newSquareValue) => {
+        newSquareValue.enabled = false;
+    });
+
+    setSquareValues(newSquareValues);
 }

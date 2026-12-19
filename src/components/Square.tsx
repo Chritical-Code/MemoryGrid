@@ -3,11 +3,13 @@ import type { SquareType } from "../types/types";
 
 type SquareProps = {
     square: SquareType,
+    index: number,
     winCheck: Function,
     loseGame: Function,
+    editEnabled: Function,
 }
 
-export default function Square({square, winCheck, loseGame}: SquareProps){
+export default function Square({square, index, winCheck, loseGame, editEnabled}: SquareProps){
     // define colors
     const green = "bg-green-500 hover:bg-green-500";
     const red = "bg-red-500 hover:bg-red-500";
@@ -19,7 +21,7 @@ export default function Square({square, winCheck, loseGame}: SquareProps){
     useEffect(() => {
         const timer = setTimeout(() => {
             setColor(noColor);
-            //enable clicking
+            editEnabled(index, true);
         }, 2000);
 
         return () => {clearTimeout(timer)}
@@ -35,10 +37,13 @@ export default function Square({square, winCheck, loseGame}: SquareProps){
         else {
             winCheck();
         }
+
+        editEnabled(index, false);
     }
 
     return(
-        <button className={"w-30 h-30 m-5 border hover:cursor-pointer hover:bg-gray-200 " + color} onClick={() => handleClick()}>
+        <button className={"w-30 h-30 m-5 border enabled:hover:cursor-pointer enabled:hover:bg-gray-200 " + color} onClick={() => handleClick()}
+        disabled={!square.enabled}>
         </button>
     );
 }

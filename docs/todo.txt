@@ -1,8 +1,8 @@
 +Add base gameplay
--randomize buttons
--add win - ticks counter and offers next button
--add lose - resets counter and offers restart button
--add countdown
+-round counter
+-win popup and button
+-lose popup and button
+-add countdown??
 
 
 +issues:
