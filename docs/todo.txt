@@ -1,22 +1,21 @@
-+Add base gameplay
--round counter
--win popup and button
--lose popup and button
--add countdown??
+Nows:
++Info display section
+-start button
+-next level button
+-restart button
+
++levels
+-level counter
+-stable difficulty progression
 
 
-+issues:
--currently using random chance to determine number of good squares. but numbers should be consistent
+
+Issues:
++index keys might be an issue
 
 
-
-+Add extra needed features
--increase difficulty
-
-+Polish
-
+Final
 +Go through checklist
-
++Polish
 +Final review
-
 +Submit

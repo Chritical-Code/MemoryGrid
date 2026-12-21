@@ -42,8 +42,7 @@ export default function Square({square, index, winCheck, loseGame, editEnabled}:
     }
 
     return(
-        <button className={"w-30 h-30 m-5 border enabled:hover:cursor-pointer enabled:hover:bg-gray-200 " + color} onClick={() => handleClick()}
-        disabled={!square.enabled}>
-        </button>
+        <button className={"w-[20dvw] m-2 md:w-30 md:m-4 aspect-square border enabled:hover:cursor-pointer enabled:hover:bg-gray-200 " + color} onClick={() => handleClick()}
+        disabled={!square.enabled}></button>
     );
 }

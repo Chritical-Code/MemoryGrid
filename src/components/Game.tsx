@@ -8,14 +8,13 @@ export default function Game(){
     const best = 0;
 
     // fill with random squares
-
     const squares = squareValues.map((squareValue, index) => {
         return(
             <Square key={index} square={squareValue} index={index} winCheck={winCheck} loseGame={loseGame} editEnabled={editEnabled}></Square>
         );
     });
 
-    // disable a square
+    // change if a square is enabled
     function editEnabled(index: number, value: boolean){
         let newSquareValues = [...squareValues]
         newSquareValues[index].enabled = value;
@@ -47,11 +46,19 @@ export default function Game(){
     }
 
     return(
-        <div className="flex flex-col flex-1 items-center min-h-0 mt-10 overflow-hidden">
-            <p className="text-2xl">Level: {level}</p>
-            <p className="">(Best: {best})</p>
+        <div className="flex flex-col flex-1 items-center min-h-0 overflow-hidden">
+            <p className="text-xl m-2">Level Won!</p>
 
-            <div className="flex w-4/10 items-center justify-center flex-wrap">
+            <div className="flex items-center justify-center">
+                <div className="flex flex-col items-center">
+                    <p>Level: {level}</p>
+                    <p>(Best: {best})</p>
+                </div>
+
+                <button className="w-20 h-10 border ml-20 bg-gray-100 hover:cursor-pointer hover:bg-gray-200 active:bg-gray-300">Start</button>
+            </div>
+
+            <div className="grid grid-cols-4">
                 {squares}
             </div>
         </div>
