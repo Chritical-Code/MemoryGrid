@@ -1,13 +1,12 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Square from "./Square";
 import type { SquareType } from "../types/types";
 
 export default function Game(){
     const [squareValues, setSquareValues] = useState<SquareType[]>(randomSquares());
-    const level = 1;
-    const best = 0;
+    const level = useRef(1);
+    const best = useRef(0);
 
-    // fill with random squares
     const squares = squareValues.map((squareValue, index) => {
         return(
             <Square key={index} square={squareValue} index={index} winCheck={winCheck} loseGame={loseGame} editEnabled={editEnabled}></Square>
@@ -46,21 +45,25 @@ export default function Game(){
     }
 
     return(
-        <div className="flex flex-col flex-1 items-center min-h-0 overflow-hidden">
+        <div className="flex flex-col flex-1 items-center w-full min-h-0 h-full overflow-hidden">
             <p className="text-xl m-2">Level Won!</p>
 
             <div className="flex items-center justify-center">
                 <div className="flex flex-col items-center">
-                    <p>Level: {level}</p>
-                    <p>(Best: {best})</p>
+                    <p>Level: {level.current}</p>
+                    <p>(Best: {best.current})</p>
                 </div>
 
                 <button className="w-20 h-10 border ml-20 bg-gray-100 hover:cursor-pointer hover:bg-gray-200 active:bg-gray-300">Start</button>
             </div>
-
-            <div className="grid grid-cols-4">
-                {squares}
+            
+            <div className="w-9/10 h-auto md:h-9/10 md:w-auto aspect-square">
+                <div className="grid grid-cols-4 gap-3 w-full h-full">
+                    {squares}
+                </div>
             </div>
+
+
         </div>
     );
 }
