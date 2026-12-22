@@ -3,3 +3,11 @@
 body{
     overflow: hidden;
 }
+
+@layer components{
+    .btn {
+        @apply w-20 h-10 border bg-gray-200 
+        hover:cursor-pointer hover:bg-gray-300 active:bg-gray-400
+        disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-gray-200 disabled:active:bg-gray-200 ;
+    }
+}

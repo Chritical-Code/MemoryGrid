@@ -21,7 +21,7 @@ export default function Square({square, winCheck, loseGame, editEnabled}: Square
         const timer = setTimeout(() => {
             setColor(noColor);
             editEnabled(square.id, true);
-        }, 2000);
+        }, 1000);
 
         return () => {clearTimeout(timer)}
     }, []);

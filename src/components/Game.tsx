@@ -5,10 +5,11 @@ import type { SquareType } from "../types/types";
 export default function Game(){
     const [squareValues, setSquareValues] = useState<SquareType[]>([]);
     const [message, setMessage] = useState("Press Start");
-    const [button, setButton] = useState("Start");
-    const level = useRef(1);
-    const best = useRef(0);
+    const [startButtonText, setStartButtonText] = useState("Start");
+    const [level, setLevel] = useState(1);
+    const [best, setBest] = useState(0);
     const idCounter = useRef(0);
+    const [nextEnabled, setNextEnabled] = useState(false);
 
     const squares = squareValues.map((squareValue) => {
         return(
@@ -39,76 +40,96 @@ export default function Game(){
         });
 
         if (win){
-            disableButtons(squareValues, setSquareValues);
+            disableButtons();
+            
+            setNextEnabled(true);
 
-            // show next level button and win text
+            // show win text
             console.log("ROUND WON");
         }
     }
 
     function loseGame(){
-        // disable buttons
-        disableButtons(squareValues, setSquareValues);
+        disableButtons();
         
         // show restart button and lose text
         console.log("game lose :(");
     }
 
-    // press start
-    function handleButton(){
-        // start the game
-        setSquareValues(randomSquares());
+    function disableButtons(){
+        let newSquareValues = [...squareValues]
+
+        newSquareValues.forEach((newSquareValue) => {
+            newSquareValue.enabled = false;
+        });
+
+        setSquareValues(newSquareValues);
     }
 
-    function randomSquares(): SquareType[]{
-    let squares: SquareType[] = []
-
-    let x = 0;
-    while (x < 16){
-        // randomize goodness (whether we want to click the square)
-        let tempGood = false;
-        const rando = Math.floor(Math.random() * 10);
-        if (rando <= 3) {tempGood = true;}
-
-        let tempSquare: SquareType = {good: tempGood, revealed: false, enabled: false, id: idCounter.current++}
-        squares.push(tempSquare);
-        x++;
+    function startButtonClicked(){
+        setSquareValues(randomSquares(1));
+        setStartButtonText("Restart");
+        setLevel(1);
+        //edit text
     }
-    
-    return squares;
-}
+
+    function nextButtonClicked(){
+        setNextEnabled(false);
+
+        setLevel(level + 1);
+        if (level > best){
+            setBest(level);
+            // save data
+        }
+
+        setSquareValues(randomSquares(level + 1));
+    }
+
+    function randomSquares(inLevel: number): SquareType[]{
+        let genSquares: SquareType[] = [];
+        const numSquares = 16;
+        
+        // init array as false
+        let x = 0;
+        while (x < numSquares){
+            let tempSquare: SquareType = {good: false, revealed: false, enabled: false, id: idCounter.current++}
+            genSquares.push(tempSquare);
+            x++;
+        }
+
+        // randomly pick good squares (not optimized for enormous amounts)
+        let numGood = Math.min(inLevel + 1, 9);
+        let goodCount = 0;
+        while (goodCount < numGood){
+            const rando = Math.floor(Math.random() * numSquares);
+            if(!genSquares[rando].good){
+                genSquares[rando].good = true;
+                goodCount++;
+            }
+        }
+
+        return genSquares;
+    }
 
     return(
         <div className="flex flex-col flex-1 items-center w-full min-h-0 h-full overflow-hidden">
-            <p className="text-xl m-2">{message}</p>
-
-            <div className="flex items-center justify-center">
+            <div className="flex items-center justify-center mb-2 mt-2">
                 <div className="flex flex-col items-center">
-                    <p>Level: {level.current}</p>
-                    <p>(Best: {best.current})</p>
+                    <p>Level: {level}</p>
+                    <p>(Best: {best})</p>
                 </div>
 
-                <button className="w-20 h-10 border ml-20 bg-gray-100 hover:cursor-pointer hover:bg-gray-200 active:bg-gray-300"
-                onClick={() => handleButton()}>{button}</button>
+                <button className="btn ml-8" onClick={() => startButtonClicked()}>{startButtonText}</button>
+                <button className="btn ml-8" onClick={() => nextButtonClicked()} disabled={!nextEnabled}>Next</button>
             </div>
             
-            <div className="w-9/10 h-auto md:h-9/10 md:w-auto aspect-square">
-                <div className="grid grid-cols-4 gap-3 w-full h-full">
-                    {squares}
+            <div className="flex w-full h-full items-center justify-center">
+                <div className="w-9/10 h-auto md:h-9/10 md:w-auto aspect-square">
+                    <div className="grid grid-cols-4 gap-3 w-full h-full">
+                        {squares}
+                    </div>
                 </div>
             </div>
-
-
         </div>
     );
-}
-
-function disableButtons(squareValues: SquareType[], setSquareValues: Function){
-    let newSquareValues = [...squareValues]
-
-    newSquareValues.forEach((newSquareValue) => {
-        newSquareValue.enabled = false;
-    });
-
-    setSquareValues(newSquareValues);
 }

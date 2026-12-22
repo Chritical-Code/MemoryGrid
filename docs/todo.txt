@@ -1,17 +1,9 @@
 Nows:
 +Info display section
--start button
--next level button
--restart button
-
-+levels
--level counter
--stable difficulty progression
-
-
++show win, lose, start
 
 Issues:
-+index keys might be an issue
++autoamte next level button? (add pause?)
 
 
 Final
