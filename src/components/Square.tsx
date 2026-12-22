@@ -3,13 +3,12 @@ import type { SquareType } from "../types/types";
 
 type SquareProps = {
     square: SquareType,
-    index: number,
     winCheck: Function,
     loseGame: Function,
     editEnabled: Function,
 }
 
-export default function Square({square, index, winCheck, loseGame, editEnabled}: SquareProps){
+export default function Square({square, winCheck, loseGame, editEnabled}: SquareProps){
     // define colors
     const green = "bg-green-500 hover:bg-green-500";
     const red = "bg-red-500 hover:bg-red-500";
@@ -21,7 +20,7 @@ export default function Square({square, index, winCheck, loseGame, editEnabled}:
     useEffect(() => {
         const timer = setTimeout(() => {
             setColor(noColor);
-            editEnabled(index, true);
+            editEnabled(square.id, true);
         }, 2000);
 
         return () => {clearTimeout(timer)}
@@ -38,7 +37,7 @@ export default function Square({square, index, winCheck, loseGame, editEnabled}:
             winCheck();
         }
 
-        editEnabled(index, false);
+        editEnabled(square.id, false);
     }
 
     return(

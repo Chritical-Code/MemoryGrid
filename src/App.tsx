@@ -4,7 +4,7 @@ import Header from "./components/Header";
 
 export default function App(){
     return(
-        <div className="flex flex-col w-dvw h-dvh">
+        <div className="flex flex-col w-dvw h-dvh overflow-hidden">
             <Header></Header>
             <Game></Game>
             <Footer></Footer>

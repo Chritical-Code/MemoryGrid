@@ -3,20 +3,30 @@ import Square from "./Square";
 import type { SquareType } from "../types/types";
 
 export default function Game(){
-    const [squareValues, setSquareValues] = useState<SquareType[]>(randomSquares());
+    const [squareValues, setSquareValues] = useState<SquareType[]>([]);
+    const [message, setMessage] = useState("Press Start");
+    const [button, setButton] = useState("Start");
     const level = useRef(1);
     const best = useRef(0);
+    const idCounter = useRef(0);
 
-    const squares = squareValues.map((squareValue, index) => {
+    const squares = squareValues.map((squareValue) => {
         return(
-            <Square key={index} square={squareValue} index={index} winCheck={winCheck} loseGame={loseGame} editEnabled={editEnabled}></Square>
+            <Square key={squareValue.id} square={squareValue} winCheck={winCheck} loseGame={loseGame} editEnabled={editEnabled}></Square>
         );
     });
 
     // change if a square is enabled
-    function editEnabled(index: number, value: boolean){
+    function editEnabled(inId: number, value: boolean){
         let newSquareValues = [...squareValues]
-        newSquareValues[index].enabled = value;
+
+        // look for id
+        newSquareValues.forEach(inSquare => {
+            if(inSquare.id == inId){
+                inSquare.enabled = value
+            }
+        });
+
         setSquareValues(newSquareValues);
     }
 
@@ -44,9 +54,33 @@ export default function Game(){
         console.log("game lose :(");
     }
 
+    // press start
+    function handleButton(){
+        // start the game
+        setSquareValues(randomSquares());
+    }
+
+    function randomSquares(): SquareType[]{
+    let squares: SquareType[] = []
+
+    let x = 0;
+    while (x < 16){
+        // randomize goodness (whether we want to click the square)
+        let tempGood = false;
+        const rando = Math.floor(Math.random() * 10);
+        if (rando <= 3) {tempGood = true;}
+
+        let tempSquare: SquareType = {good: tempGood, revealed: false, enabled: false, id: idCounter.current++}
+        squares.push(tempSquare);
+        x++;
+    }
+    
+    return squares;
+}
+
     return(
         <div className="flex flex-col flex-1 items-center w-full min-h-0 h-full overflow-hidden">
-            <p className="text-xl m-2">Level Won!</p>
+            <p className="text-xl m-2">{message}</p>
 
             <div className="flex items-center justify-center">
                 <div className="flex flex-col items-center">
@@ -54,7 +88,8 @@ export default function Game(){
                     <p>(Best: {best.current})</p>
                 </div>
 
-                <button className="w-20 h-10 border ml-20 bg-gray-100 hover:cursor-pointer hover:bg-gray-200 active:bg-gray-300">Start</button>
+                <button className="w-20 h-10 border ml-20 bg-gray-100 hover:cursor-pointer hover:bg-gray-200 active:bg-gray-300"
+                onClick={() => handleButton()}>{button}</button>
             </div>
             
             <div className="w-9/10 h-auto md:h-9/10 md:w-auto aspect-square">
@@ -66,24 +101,6 @@ export default function Game(){
 
         </div>
     );
-}
-
-function randomSquares(): SquareType[]{
-    let squares: SquareType[] = []
-
-    let x = 0;
-    while (x < 16){
-        // randomize goodness (whether we want to click the square)
-        let tempGood = false;
-        const rando = Math.floor(Math.random() * 10);
-        if (rando <= 3) {tempGood = true;}
-
-        let tempSquare: SquareType = {good: tempGood, revealed: false, enabled: false}
-        squares.push(tempSquare);
-        x++;
-    }
-    
-    return squares;
 }
 
 function disableButtons(squareValues: SquareType[], setSquareValues: Function){
