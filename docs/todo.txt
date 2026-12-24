@@ -1,13 +1,36 @@
 Nows:
-+Info display section
-+show win, lose, start
 
-Issues:
-+autoamte next level button? (add pause?)
++info panel
+-play timer
+-level
+-best
+-current instruction
+-show timer bar
 
++game panel
+-seperate game board into its own component
+
++start dialogue
+-start button
+-instructions
+
++end dialogue
+-shows loss and timer and score and stuff
+-restart button
+
++visual feedback
+-round won effect
+-round lost effect
+
++save local score
+
++bugs
+-sideways phone is broken
+
++polish design
+
++host?
 
 Final
-+Go through checklist
-+Polish
 +Final review
 +Submit
