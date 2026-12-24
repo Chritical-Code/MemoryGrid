@@ -1,5 +1,7 @@
 Nows:
 
++fix why didnt next level board start
+
 +info panel
 -play timer
 -level
@@ -25,6 +27,10 @@ Nows:
 +save local score
 
 +bugs
+-re-add someone to update best
+-make next auto
+-re-add restart button
+-re-add start button
 -sideways phone is broken
 
 +polish design

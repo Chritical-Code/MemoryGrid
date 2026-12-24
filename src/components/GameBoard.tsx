@@ -1,15 +1,19 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Square from "./Square";
 import type { SquareType } from "../types/types";
 
-export default function Game(){
+type GameBoardProps = {
+    level: number,
+    setLevel: Function,
+}
+
+export default function GameBoard({level, setLevel}: GameBoardProps){
     const [squareValues, setSquareValues] = useState<SquareType[]>([]);
-    const [message, setMessage] = useState("Press Start");
-    const [startButtonText, setStartButtonText] = useState("Start");
-    const [level, setLevel] = useState(1);
-    const [best, setBest] = useState(0);
     const idCounter = useRef(0);
-    const [nextEnabled, setNextEnabled] = useState(false);
+
+    useEffect(() => {
+        startGame();
+    }, []);
 
     const squares = squareValues.map((squareValue) => {
         return(
@@ -41,11 +45,14 @@ export default function Game(){
 
         if (win){
             disableButtons();
-            
-            setNextEnabled(true);
 
             // show win text
             console.log("ROUND WON");
+            setLevel(level + 1);
+
+            //delay here to provide feedback
+            // set next baord
+            setSquareValues(randomSquares(level + 1));
         }
     }
 
@@ -66,23 +73,9 @@ export default function Game(){
         setSquareValues(newSquareValues);
     }
 
-    function startButtonClicked(){
+    function startGame(){
         setSquareValues(randomSquares(1));
-        setStartButtonText("Restart");
         setLevel(1);
-        //edit text
-    }
-
-    function nextButtonClicked(){
-        setNextEnabled(false);
-
-        setLevel(level + 1);
-        if (level > best){
-            setBest(level);
-            // save data
-        }
-
-        setSquareValues(randomSquares(level + 1));
     }
 
     function randomSquares(inLevel: number): SquareType[]{
@@ -115,12 +108,7 @@ export default function Game(){
         <div className="flex flex-col flex-1 items-center w-full min-h-0 h-full overflow-hidden">
             <div className="flex items-center justify-center mb-2 mt-2">
                 <div className="flex flex-col items-center">
-                    <p>Level: {level}</p>
-                    <p>(Best: {best})</p>
                 </div>
-
-                <button className="btn ml-8" onClick={() => startButtonClicked()}>{startButtonText}</button>
-                <button className="btn ml-8" onClick={() => nextButtonClicked()} disabled={!nextEnabled}>Next</button>
             </div>
             
             <div className="flex w-full h-full items-center justify-center">

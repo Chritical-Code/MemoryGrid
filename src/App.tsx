@@ -1,14 +1,12 @@
 import Footer from "./components/Footer";
-import Game from "./components/Game";
+import GameControl from "./components/GameControl";
 import Header from "./components/Header";
-import Info from "./components/Info";
 
 export default function App(){
     return(
         <div className="flex flex-col w-dvw h-dvh overflow-hidden">
             <Header></Header>
-            <Info></Info>
-            <Game></Game>
+            <GameControl></GameControl>
             <Footer></Footer>
         </div>
     );
